@@ -5,7 +5,7 @@ lead: "Operating systems, 1-Click apps, blockchain images and custom images per 
 date: 2026-09-22
 lastmod: 2026-09-23
 draft: false
-weight: 30
+weight: 40
 toc: true
 ---
 

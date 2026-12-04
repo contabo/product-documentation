@@ -5,7 +5,7 @@ lead: "Single-tenant bare-metal servers with full hardware access and IPMI remot
 date: 2026-06-25
 lastmod: 2026-09-23
 draft: false
-weight: 40
+weight: 30
 toc: true
 ---
 ## Overview
