@@ -56,12 +56,10 @@ contabo-docs/
 │       ├── domains/
 │       │   ├── _index.md
 │       │   └── domain-management.md
-│       ├── dpa/
-│       │   ├── _index.md
-│       │   └── dpa.md
 │       ├── account-management/
 │       │   ├── _index.md
-│       │   └── user-management.md
+│       │   ├── user-management.md
+│       │   └── dpa.md
 │       └── references/         # Sidebar entries that link out (externalUrl in front matter)
 │           ├── _index.md
 │           ├── api.md
@@ -229,7 +227,7 @@ git commit -m "Update Core VPS plans table — September 2026"
 | What changed | Where to edit |
 |---|---|
 | A plan was added, removed or its specifications changed | **Plans** table (VPS: the family's table) |
-| A feature was added or changed | **Key Features** table, or the feature page under Network Services / Servers & Hosting |
+| A feature was added or changed | **Key Features** table, or the feature page under Network / Compute |
 | A new region | **Availability & Locations** |
 | A new OS or image | `servers-hosting/images.md` |
 | A limitation was resolved | **Limitations & Notes** |

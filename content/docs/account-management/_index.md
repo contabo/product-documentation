@@ -1,6 +1,6 @@
 ---
 title: "Account Management"
-weight: 55
+weight: 50
 build:
   render: never
   list: always

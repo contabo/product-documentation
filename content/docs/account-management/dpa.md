@@ -5,8 +5,11 @@ lead: "Create and download a GDPR Data Processing Agreement in the Customer Cont
 date: 2026-09-22
 lastmod: 2026-09-23
 draft: false
-weight: 10
+weight: 40
 toc: true
+aliases:
+  - /docs/dpa/dpa/
+  - /docs/dpa/
 ---
 
 ## Overview
