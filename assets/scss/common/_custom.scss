@@ -26,8 +26,8 @@
   --ccp-gray-700:  #6f798b;
   --ccp-gray-900:  #414752;
   --ccp-white:     #ffffff;
-  --ccp-dark-bg:   #242526;
-  --ccp-dark-surf: #3a3b3c;
+  --ccp-dark-bg:   #181c20;
+  --ccp-dark-surf: #181c20;
   --ccp-dark-sec:  #b0b3bb;
 
   // Semantic surface
@@ -54,8 +54,18 @@
     0px 10px 12px rgba(0,0,0,.20),
     0px 0px  .5px rgba(0,0,0,.10);
 
+  // Shell navigation tokens (customer-panel-theme: _shell.scss --shell-*)
+  --ccp-nav-border:       #e1e5ea;
+  --ccp-nav-text:         #414752;
+  --ccp-nav-category:     #6f798b;
+  --ccp-nav-icon:         #8a93a3;
+  --ccp-nav-hover:        #246db7;
+  --ccp-nav-hover-bkg:    rgba(52, 159, 228, 0.1);
+  --ccp-nav-active:       #194788;
+  --ccp-header-icon:      #246db7;
+
   // Shell dimensions
-  --ccp-topbar-h:       65px;
+  --ccp-topbar-h:       80px;
   --ccp-sidebar-w:      249px;
 
   // Typography
@@ -114,9 +124,13 @@ h1, h2, h3, h4, h5, h6,
 // Target: <header class="navbar navbar-expand-lg">
 
 header.navbar {
-  background-color: var(--ccp-surface-topbar);
-  border-bottom: 1px solid var(--ccp-border);
-  box-shadow: var(--ccp-shadow-nav);
+  // CCP header: page background, no border or shadow
+  // CCP header fade: page colour fading to transparent, content scrolls underneath
+  background-color: transparent;
+  background-image: linear-gradient(to bottom,
+    var(--ccp-surface-page) 0%, var(--ccp-surface-page) 55%, transparent 100%);
+  border-bottom: 0;
+  box-shadow: none;
   min-height: var(--ccp-topbar-h);
   padding-top:    0;
   padding-bottom: 0;
@@ -144,34 +158,63 @@ header.navbar {
   margin-right:       1.5rem;
 
   &:hover, &:focus { opacity: .85; }
+
+  // Desktop: the logo lives in the left menu, like the customer panel nav.
+  // The brand link itself is pinned over the sidebar, so it stays a real link.
+  @media (min-width: 992px) {
+    position:            fixed;
+    top:                 0;
+    left:                0;
+    z-index:             1050;
+    width:               var(--ccp-sidebar-w);
+    min-width:           0;
+    height:              var(--ccp-topbar-h);
+    margin:              0;
+    background-size:     auto 32px;
+    background-position: 2rem center;
+  }
+}
+
+// Desktop: top bar content starts right of the left menu
+@media (min-width: 992px) {
+  // the fade only covers the area right of the left menu
+  header.navbar {
+    background-repeat:   no-repeat;
+    background-position: right top;
+    background-size:     calc(100% - var(--ccp-sidebar-w)) 100%;
+  }
+
+  header.navbar > .container-fluid {
+    padding-left: calc(var(--ccp-sidebar-w) + 1.5rem);
+  }
 }
 
 // Nav links — CCP gray-900 base, blue on hover/active
 .navbar .nav-link {
-  color:       var(--ccp-gray-900);
-  font-weight: 500;
+  color:       var(--ccp-nav-text);
+  font-weight: 400;
   font-size:   0.875rem;
   transition:  color .15s ease;
 
-  &:hover, &:focus { color: var(--ccp-brand); }
-  &.active          { color: var(--ccp-brand); font-weight: 600; }
+  &:hover, &:focus { color: var(--ccp-nav-hover); }
+  &.active          { color: var(--ccp-nav-active); font-weight: 600; }
 }
 
 .navbar .btn-link {
-  color: var(--ccp-gray-900);
-  &:hover { color: var(--ccp-brand); }
+  color: var(--ccp-header-icon);
+  &:hover { color: var(--ccp-nav-hover); }
 }
 
 // Search icon in navbar — CCP blue
 #searchToggleDesktop svg,
 #searchToggleMobile svg {
-  stroke: var(--ccp-brand);
+  stroke: var(--ccp-header-icon);
 }
 
 // Color-mode toggle — use CCP colors
 #buttonColorMode svg {
-  stroke: var(--ccp-gray-700);
-  &:hover { stroke: var(--ccp-brand); }
+  stroke: var(--ccp-header-icon);
+  &:hover { stroke: var(--ccp-nav-hover); }
 }
 
 
@@ -181,27 +224,61 @@ header.navbar {
 @media (min-width: 992px) {
   .docs-sidebar {
     background-color: var(--ccp-surface-nav);
-    border-right:     1px solid var(--ccp-border) !important;
+    border-right:     1px solid var(--ccp-nav-border) !important;
+    box-shadow:       var(--ccp-shadow-nav);
     flex: 0 0 var(--ccp-sidebar-w);
     max-width: var(--ccp-sidebar-w);
+
+    // full height, left of the top bar; the logo sits in the top 80px
+    position:    fixed;
+    top:         0;
+    left:        0;
+    width:       var(--ccp-sidebar-w);
+    height:      100vh;
+    padding-top: var(--ccp-topbar-h);
+    z-index:     1000;   // below the header, which carries the pinned logo
+  }
+
+  // the sidebar is out of the flow now: reserve its width
+  .row:has(> .docs-sidebar) { padding-left: var(--ccp-sidebar-w); }
+  body:has(.docs-sidebar) footer.footer { padding-left: var(--ccp-sidebar-w); }
+
+  // no column gutter: the scrollbar sits on the sidebar's right edge, where the menu ends
+  .docs-sidebar {
+    padding-left:  0;
+    padding-right: 0;
+  }
+
+  .docs-links {
+    width:      100%;
+    margin:     0;
+    max-height: calc(100vh - var(--ccp-topbar-h));
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ccp-nav-border) transparent;
+
+    &::-webkit-scrollbar              { width: 6px; }
+    &::-webkit-scrollbar-track        { background: transparent; }
+    &::-webkit-scrollbar-thumb        { background: var(--ccp-nav-border); border-radius: 9999px; }
+    &::-webkit-scrollbar-thumb:hover  { background: var(--ccp-nav-category); }
   }
 }
 
 .docs-links {
-  padding: 1rem 0;
+  padding: 0 2rem 3rem;   // CCP nav: 32px side padding
+  margin-right: 0;
 
-  // Section headings (details > summary / h3.sidebar-link)
+  // Category headings (details > summary / h3.sidebar-link)
   h3, .h3,
   details > summary {
     font-family:    var(--ccp-font);
-    font-size:      0.6875rem;   // 11px — CCP nav-category size
-    font-weight:    600;
+    font-size:      0.6875rem;   // 11px
+    font-weight:    500;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color:          var(--ccp-brand);
-    padding:        0.375rem 1.5rem 0.25rem;
-    margin-top:     1rem;
-    margin-bottom:  0.125rem;
+    letter-spacing: 0.1rem;      // CCP: 0.11rem on a 10px root
+    color:          var(--ccp-nav-category);
+    padding:        0;
+    margin:         1.5rem 0 0.5rem;
     cursor:         pointer;
     list-style:     none;
 
@@ -209,39 +286,79 @@ header.navbar {
     &::marker               { display: none; }
   }
 
-  // Nav links
+  // Nav items: 14px / 20px, 16px apart, rounded hover surface (CCP .ccp-nav__item)
   a.docs-link,
   .btn-toggle-nav a,
   ul.list-nested a,
   a {
-    font-size:      0.875rem;   // 14px — CCP nav-item size
-    font-weight:    400;
-    color:          var(--ccp-gray-900);
-    padding:        0.3rem 1.5rem;
-    display:        block;
-    border-left:    3px solid transparent;
+    position:        relative;
+    font-size:       0.875rem;
+    line-height:     1.25rem;
+    font-weight:     400;
+    color:           var(--ccp-nav-text);
+    padding:         0.3125rem 0.375rem;
+    margin:          0.25rem -0.375rem;   // text lines up with the titles, hover surface bleeds out like the CCP
+    border-radius:   var(--ccp-radius-xs);
+    display:         block;
     text-decoration: none;
-    transition:     color .12s ease, border-color .12s ease,
-                    background-color .12s ease;
+    transition:      color .12s ease, background-color .12s ease;
 
-    &:hover {
-      color:            var(--ccp-brand);
-      background-color: rgba(36, 109, 183, .06);
-      border-left-color: rgba(36, 109, 183, .3);
+    &:hover, &:focus-visible {
+      color:            var(--ccp-nav-hover);
+      background-color: var(--ccp-nav-hover-bkg);
     }
 
-    // Active page
+    // Active page: darker blue + semibold, no accent bar
     &.active, &[aria-current="page"] {
-      color:             var(--ccp-brand);
-      font-weight:       600;
-      border-left-color: var(--ccp-brand);
-      background-color:  rgba(36, 109, 183, .08);
+      color:            var(--ccp-nav-active);
+      font-weight:      600;
+      background-color: transparent;
     }
   }
 
-  // Nested list indent
+  // first category sits right below the logo area (CCP: 24px gap)
+  > ul > li:first-child > details { margin-top: 0; }
+  > ul > li:first-child > details > summary { margin-top: 0; }
+
+  // Nested list: no left border / indent
+  &.section-nav ul.list-nested,
+  ul.list-nested,
   .list-nested {
-    padding-left: 0.5rem;
+    border-left:  0;
+    margin-left:  0;
+    padding-left: 0;
+  }
+
+  &.section-nav ul.list-nested li a {
+    padding-left: 0.375rem;
+  }
+
+  li { border-left: 0; }
+
+  // Category caret: small, muted, right after the title (CCP .ccp-nav__category-caret)
+  details > summary {
+    display:     flex;
+    align-items: center;
+    gap:         0.25rem;
+  }
+
+  details > summary::after {
+    content:          '';
+    display:          block;
+    position:         static;
+    flex-shrink:      0;
+    width:            0.75rem;
+    height:           0.75rem;
+    opacity:          0.3;
+    background-color: currentColor;
+    -webkit-mask:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3 6l5 5 5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3 6l5 5 5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    transform:        none;
+    transition:       transform .2s ease;
+  }
+
+  details[open] > summary::after {
+    transform: rotate(180deg);   // open = up, closed = down
   }
 }
 
@@ -588,15 +705,24 @@ html {
 // on <html>. Override all CCP tokens for dark surfaces.
 
 [data-bs-theme="dark"] {
-  --ccp-surface-page:    #242526;
-  --ccp-surface-card:    #3a3b3c;
-  --ccp-surface-nav:     #3a3b3c;
-  --ccp-surface-topbar:  #3a3b3c;
-  --ccp-border:          #4a4d54;
-  --ccp-gray-900:        #f5f5f5;
+  // Main content follows the CCP dark shell: #181c20 surfaces, #0e3546 borders
+  --ccp-surface-card:    #181c20;
+  --ccp-surface-topbar:  #181c20;
+  --ccp-border:          #0e3546;
+  --ccp-gray-900:        #ffffffe5;
   --ccp-gray-700:        #b0b3bb;
   --ccp-brand:           #5ac8f5;
   --ccp-brand-hover:     #7bd3f7;
+
+  // Shell navigation (CCP dark: nav bkg #181c20, border #0e3546)
+  --ccp-surface-nav:     #181c20;
+  --ccp-surface-page:    #181c20;
+  --ccp-nav-border:      #0e3546;
+  --ccp-nav-text:        #ffffffe5;
+  --ccp-nav-category:    #90defe66;
+  --ccp-nav-hover:       #349fe4;
+  --ccp-nav-active:      #66ccf3;
+  --ccp-header-icon:     #8a93a3;
 
   // Ribbon backgrounds (dark)
   --ccp-info-bkg:        #002c3d;
@@ -604,14 +730,13 @@ html {
   --ccp-error-bkg:       #4b0606;
   --ccp-warning-bkg:     #505006;
 
-  body { background-color: #242526; color: #f5f5f5; }
+  body { background-color: var(--ccp-surface-page); color: #ffffffe5; }
 
   // Links: hover matches active (#5ac8f5) — no lighter shift on dark bg
   .page-links a:hover { color: var(--ccp-brand); }
 
   header.navbar {
-    background-color: #3a3b3c;
-    border-bottom-color: #4a4d54;
+    border-bottom: 0;
     box-shadow: none;
   }
 
@@ -621,41 +746,35 @@ html {
 
   // Nav links: light text on dark navbar
   .navbar .nav-link {
-    color: #b0b3bb;
-    &:hover, &:focus { color: #5ac8f5; }
-    &.active          { color: #5ac8f5; font-weight: 600; }
+    color: var(--ccp-nav-text);
+    &:hover, &:focus { color: var(--ccp-nav-hover); }
+    &.active          { color: var(--ccp-nav-active); font-weight: 600; }
   }
 
   .navbar .btn-link {
-    color: #b0b3bb;
-    &:hover { color: #5ac8f5; }
+    color: var(--ccp-header-icon);
+    &:hover { color: var(--ccp-nav-hover); }
   }
 
-  #buttonColorMode svg { stroke: #b0b3bb; }
+  #buttonColorMode svg,
   #searchToggleDesktop svg,
-  #searchToggleMobile svg { stroke: #5ac8f5; }
+  #searchToggleMobile svg { stroke: var(--ccp-header-icon); }
 
-  .docs-sidebar { background-color: #3a3b3c !important; }
+  .docs-sidebar { background-color: var(--ccp-surface-nav) !important; }
 
-  .docs-links {
-    a, a.docs-link, .btn-toggle-nav a {
-      color: #b0b3bb;
-      &:hover { color: #5ac8f5; background-color: rgba(90,200,245,.06); }
-      &.active, &[aria-current="page"] {
-        color: #5ac8f5;
-        border-left-color: #5ac8f5;
-        background-color: rgba(90,200,245,.08);
-      }
-    }
-
-    details > summary, h3, .h3 {
-      color: #5ac8f5;
-    }
+  // nav, active and hover colours come from the --ccp-nav-* tokens above
+  .section-nav summary,
+  .docs-links details > summary,
+  .docs-links h3, .docs-links .h3 {
+    color: var(--ccp-nav-category);   // CCP dark: #90defe66
   }
+
+  .section-nav.docs-links ul.list-nested { border-left: 0; }
+
 
   .card {
-    background-color: #3a3b3c;
-    border-color:     #4a4d54;
+    background-color: var(--ccp-surface-card);
+    border-color:     var(--ccp-border);
   }
 
   code {
@@ -664,8 +783,8 @@ html {
   }
 
   pre {
-    background-color: #1a1b1c;
-    border-color:     #4a4d54;
+    background-color: #000;
+    border-color:     var(--ccp-border);
   }
 
   .alert-primary, .alert-info, .alert-doks {
@@ -690,23 +809,23 @@ html {
   }
 
   footer.footer {
-    background-color: #3a3b3c;
-    border-top-color: #4a4d54;
+    background-color: var(--ccp-surface-card);
+    border-top-color: var(--ccp-border);
     color:            #b0b3bb;
     a { color: #b0b3bb; &:hover { color: #5ac8f5; } }
   }
 
-  hr { border-color: #4a4d54; }
+  hr { border-color: var(--ccp-border); }
 
   kbd {
-    background-color: #3a3b3c;
+    background-color: var(--ccp-surface-card);
     color:            #f5f5f5;
-    border-color:     #4a4d54;
+    border-color:     var(--ccp-border);
   }
 
   .section-features .card {
-    background-color: #3a3b3c;
-    border-color:     #4a4d54;
+    background-color: var(--ccp-surface-card);
+    border-color:     var(--ccp-border);
     h2 { color: var(--ccp-brand-hover); }
     p  { color: #b0b3bb; }
   }
@@ -783,12 +902,12 @@ body.home {
 [data-bs-theme="dark"] body.home,
 body.home[data-bs-theme="dark"] {
   .ccp-hero {
-    border-top-color:    #4a4d54;
-    border-bottom-color: #4a4d54;
+    border-top-color:    var(--ccp-border);
+    border-bottom-color: var(--ccp-border);
     h1   { color: #5ac8f5; }
     .lead { color: #b0b3bb; }
   }
-  .section.bg-light { background-color: #242526 !important; }
+  .section.bg-light { background-color: var(--ccp-surface-page) !important; }
 }
 
 
@@ -917,15 +1036,15 @@ body.home[data-bs-theme="dark"] {
   [data-bs-theme="dark"] & {
 
     .modal-content {
-      background-color: #3a3b3c;
-      border-color:     #4a4d54;
+      background-color: var(--ccp-surface-card);
+      border-color:     var(--ccp-border);
     }
 
-    .modal-header { border-bottom-color: #4a4d54; }
+    .modal-header { border-bottom-color: var(--ccp-border); }
 
     .search-text {
-      background-color: #242526;
-      border-color:     #4a4d54;
+      background-color: var(--ccp-surface-page);
+      border-color:     var(--ccp-border);
       color:            #f5f5f5;
 
       &:focus {
@@ -940,8 +1059,8 @@ body.home[data-bs-theme="dark"] {
 
     .search-result {
       .card {
-        background-color: #3a3b3c;
-        border-color:     #4a4d54;
+        background-color: var(--ccp-surface-card);
+        border-color:     var(--ccp-border);
       }
 
       h2, .h2   { color: #f5f5f5; }
@@ -961,14 +1080,14 @@ body.home[data-bs-theme="dark"] {
     }
 
     .modal-footer {
-      border-top-color: #4a4d54;
+      border-top-color: var(--ccp-border);
       color:            #b0b3bb;
 
       .DocSearch-Label { color: #b0b3bb; }
 
       kbd {
-        background-color: #242526;
-        border-color:     #4a4d54;
+        background-color: var(--ccp-surface-page);
+        border-color:     var(--ccp-border);
         color:            #f5f5f5;
       }
     }
