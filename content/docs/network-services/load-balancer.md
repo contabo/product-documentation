@@ -3,7 +3,7 @@ title: "Load Balancer"
 description: "Contabo Load Balancer: distributes traffic across your servers over HTTP, HTTPS, TCP and TLS, with automatic HTTPS certificates and up to 10 backend servers."
 lead: "Distributes incoming traffic across your servers, managed in the Control Panel and API."
 date: 2026-11-29
-lastmod: 2026-11-29
+lastmod: 2026-12-04
 draft: false
 weight: 50
 toc: true
@@ -68,7 +68,7 @@ The Contabo Load Balancer receives traffic on its own IPv4 address and distribut
 | **Active** | Serving traffic |
 | **Suspended** | Switched off, for example because you have cancelled your subscription. It cannot be changed while suspended |
 
-If it stays Pending for more than 30 minutes, please recreate the Load Balancer.
+If it stays Pending for more than 30 minutes, check the status of your backend servers and the configuration of the Load Balancer, such as ports, hostnames and DNS. Reconfigure the Load Balancer if needed.
 
 ---
 
