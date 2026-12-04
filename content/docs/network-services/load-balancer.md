@@ -66,7 +66,7 @@ The Contabo Load Balancer receives traffic on its own IPv4 address and distribut
 | **Pending** | Being set up or changed. Every change puts the Load Balancer back to Pending until it is applied. For HTTPS, the certificate is also issued in this state |
 | **Waiting for DNS** | HTTPS only: the hostnames do not point to the Load Balancer yet |
 | **Active** | Serving traffic |
-| **Suspended** | Switched off, for example because you have cancelled your subscription. It cannot be changed while suspended |
+| **Suspended** | Switched off, for example because an abuse complaint was not answered in time or because of a late payment. It cannot be changed while suspended |
 
 If it stays Pending for more than 30 minutes, check the status of your backend servers and the configuration of the Load Balancer, such as ports, hostnames and DNS. Reconfigure the Load Balancer if needed.
 
