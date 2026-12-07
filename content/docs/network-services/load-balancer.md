@@ -3,7 +3,7 @@ title: "Load Balancer"
 description: "Contabo Load Balancer: distributes traffic across your servers over HTTP, HTTPS, TCP and TLS, with automatic HTTPS certificates and up to 10 backend servers."
 lead: "Distributes incoming traffic across your servers, managed in the Control Panel and API."
 date: 2026-11-29
-lastmod: 2026-12-04
+lastmod: 2026-12-07
 draft: false
 weight: 50
 toc: true
@@ -19,7 +19,7 @@ The Contabo Load Balancer receives traffic on its own IPv4 address and distribut
 
 | Aspect | Details |
 |---|---|
-| **Location** | Lauterbourg (EU) |
+| **Location** | Hub Europe |
 | **Backend servers** | Your own Contabo servers: VPS, VDS and Dedicated Servers |
 | **Per customer** | One |
 | **Service level** | No SLA during Labs |
