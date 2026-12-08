@@ -16,10 +16,10 @@
 #   identifier = "lorem"
 #   url = "/docs/lorem/"
 
-[[main]]
-  name = "Docs"
-  url = "/docs/servers-hosting/vps/"
-  weight = 10
+# [[main]]
+#   name = "Docs"
+#   url = "/docs/servers-hosting/vps/"
+#   weight = 10
 
 # [[social]]
 #   name = "Twitter"
